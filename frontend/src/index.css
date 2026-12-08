@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* A4 squared-notebook feel: cream paper with a faint grid */
+body {
+  @apply bg-paper text-ink font-sans;
+  background-image:
+    linear-gradient(to right, rgba(120, 110, 80, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 110, 80, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@layer components {
+  .notebook-table { @apply w-full border-collapse text-sm; }
+  .notebook-table th,
+  .notebook-table td { @apply border border-line px-2 py-1 text-center; }
+  .notebook-table th { @apply bg-paper font-semibold; }
+  /* Day column stays visible while the table scrolls sideways on phones. */
+  .notebook-table th:first-child,
+  .notebook-table td:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: #fbf6e9;
+    box-shadow: inset 1px 0 0 #d9d2bd, inset -1px 0 0 #d9d2bd;
+  }
+}
+
+/* 16px inputs stop iOS Safari from zooming in when a field is focused. */
+@media (max-width: 639px) {
+  input, textarea, select { font-size: 16px; }
+}
+
